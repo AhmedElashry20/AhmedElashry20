@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="300" height="280">
+  <defs>
+    <filter id="dither" x="0" y="0" width="300" height="280" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gray0"/>
+      <feComponentTransfer in="gray0" result="gray">
+        <feFuncR type="linear" slope="2.5" intercept="-0.75"/>
+        <feFuncG type="linear" slope="2.5" intercept="-0.75"/>
+        <feFuncB type="linear" slope="2.5" intercept="-0.75"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="gray" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.51" result="mix"/>
+      <feComponentTransfer in="mix" result="bin">
+        <feFuncR type="discrete" tableValues="0 1"/>
+        <feFuncG type="discrete" tableValues="0 1"/>
+        <feFuncB type="discrete" tableValues="0 1"/>
+      </feComponentTransfer>
+      <feColorMatrix in="bin" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.88  0 0 0 0 0.91  1 0 0 0 0"/>
+    </filter>
+    <linearGradient id="deck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4c4c4"/>
+      <stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <linearGradient id="mug" x1="0" x2="1">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="0.7" stop-color="#e6e6e6"/>
+      <stop offset="1" stop-color="#9a9a9a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="280" rx="14" fill="#0d1117"/>
+  <g filter="url(#dither)">
+    <rect width="300" height="280" fill="#000"/>
+    <ellipse cx="170" cy="236" rx="128" ry="20" fill="#262626"/>
+    <polygon points="180.0,249.0 280.0,204.0 280.0,212.0 180.0,257.0" fill="#3c3c3c"/>
+    <polygon points="40.0,200.0 180.0,249.0 180.0,257.0 40.0,208.0" fill="#5a5a5a"/>
+    <polygon points="40.0,200.0 180.0,249.0 280.0,204.0 140.0,155.0" fill="url(#deck)"/>
+    <polygon points="100.0,185.0 210.0,223.5 255.0,203.2 145.0,164.8" fill="#8c8c8c"/>
+    <line x1="111.0" y1="180.1" x2="221.0" y2="218.6" stroke="#2a2a2a" stroke-width="3"/>
+    <line x1="122.0" y1="175.1" x2="232.0" y2="213.6" stroke="#2a2a2a" stroke-width="3"/>
+    <line x1="133.0" y1="170.2" x2="243.0" y2="208.7" stroke="#2a2a2a" stroke-width="3"/>
+    <polygon points="100.0,213.0 140.0,227.0 165.0,215.8 125.0,201.8" fill="#cfcfcf"/>
+    <polygon points="140.0,155.0 280.0,204.0 290.0,86.0 150.0,37.0" fill="#6a6a6a"/>
+    <polygon points="147.7,149.2 273.7,193.3 282.3,91.8 156.3,47.7" fill="#121212"/>
+    <line x1="163.7" y1="62.4" x2="216.9" y2="81.1" stroke="#fff" stroke-width="4"/>
+    <line x1="174.0" y1="76.4" x2="251.0" y2="103.3" stroke="#bbb" stroke-width="4"/>
+    <line x1="173.2" y1="86.4" x2="215.2" y2="101.1" stroke="#fff" stroke-width="4"/>
+    <line x1="183.6" y1="100.4" x2="250.8" y2="123.9" stroke="#999" stroke-width="4"/>
+    <line x1="182.7" y1="110.4" x2="269.5" y2="140.8" stroke="#fff" stroke-width="4"/>
+    <line x1="170.7" y1="116.5" x2="198.7" y2="126.3" stroke="#bbb" stroke-width="4"/>
+    <line x1="158.6" y1="122.6" x2="175.4" y2="128.5" stroke="#fff" stroke-width="4"/>
+    <line x1="157.8" y1="132.7" x2="220.8" y2="154.7" stroke="#999" stroke-width="4"/>
+    <path d="M40,170 C20,170 20,196 40,196" fill="none" stroke="#9a9a9a" stroke-width="6"/>
+    <path d="M38,160 L38,208 A24,8 0 0 0 86,208 L86,160 Z" fill="url(#mug)"/>
+    <ellipse cx="62" cy="160" rx="24" ry="8" fill="#2a2a2a" stroke="#d8d8d8" stroke-width="3"/>
+    <path d="M55,150 C47,140 63,132 55,120" fill="none" stroke="#7a7a7a" stroke-width="4"/>
+    <path d="M70,148 C62,138 78,130 70,116" fill="none" stroke="#6a6a6a" stroke-width="4"/>
+    <text x="22" y="76" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="44" font-weight="700" fill="#e8e8e8">&lt;/&gt;</text>
+    <rect x="250" y="28" width="6" height="6" fill="#fff"/>
+    <rect x="122" y="18" width="4" height="4" fill="#ccc"/>
+    <rect x="20" y="120" width="4" height="4" fill="#bbb"/>
+    <rect x="276" y="250" width="5" height="5" fill="#ddd"/>
+  </g>
+</svg>
